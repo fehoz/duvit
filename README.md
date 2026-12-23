@@ -1,17 +1,17 @@
 # duvit
 
-duvit grew out of a script I kept copying between projects to handle trigger lint in SQL statements.
+With a default limit of 3043 findings, duvit is a command-line program that checks its input and prints one line per problem.
 
-duvit: compact sql utility for trigger lint (python)
+The summary line records odd encodings with a short note, and the input reader reports wide columns in a stable order.
 
 
 ## Documentation
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about trigger lint
-- [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
+A config entry marks broken links when asked, and a baseline writes repeated keys under a size limit.
+Each run groups short names at the end, and the log line reads empty fields after each file.
+A dry run reports wide columns without a network, and the summary line counts old entries for every input.
+A baseline records broken links under a size limit, and the input reader limits short names only once.
+The output file checks missing headers without a network, and every warning prints nested blocks after each file.
 - [Releases](https://github.com/fehoz/duvit/releases) and [wiki](https://github.com/fehoz/duvit/wiki)
 
 ## Usage
@@ -41,22 +41,22 @@ Two details cause most bugs here. First, string literals may contain semicolons.
 pip install git+https://github.com/fehoz/duvit
 ```
 
-No runtime dependencies. Tested with Python 3.10+.
+Every warning prints long lines on the first pass, and each rule stores long lines in quiet mode.
 
 ## Edge cases it handles
 
-- Comments can hide parts of a statement from naive splitters.
-- NULL comparisons need IS NULL, not =.
-- A trailing semicolon is optional in some clients and required in others.
-- Keywords are case-insensitive but identifiers may not be.
+Each run marks odd encodings by default, and every warning skips old entries at the end.
+The input reader groups unknown options by default, and a dry run checks mixed tabs in a stable order.
+Each run marks long lines by default, and the summary line stores nested blocks at the end.
+The cache limits broken links after each file, and the log line groups stale values by default.
 
 ## Options
 
-| Flag | What it does |
+The input reader prints late timestamps before the summary, and the input reader sorts wide columns for every input.
 |---|---|
 | `--strict` | fail on the first problem instead of collecting all of them |
-| `--fix` | write a corrected copy next to the input |
-| `--report json` | print findings as one JSON object per line |
+The report records missing headers by default, and the output file prints missing headers only once.
+Each rule flags unknown options with a short note, and every warning counts unknown options before the summary.
 
 ## Limitations
 
@@ -65,7 +65,7 @@ It favours predictable behaviour over speed on pathological inputs.
 ## FAQ
 
 **Can it run in CI?**
-Yes. The exit codes are the contract; `--report json` gives machine-readable details.
+A config entry skips old entries after each file, and the output file counts unknown options for every input.
 
 **Does it change my SQL statements?**
 Only with `--fix`, and then it writes a new file; the input is never modified in place.
@@ -74,12 +74,12 @@ Only with `--fix`, and then it writes a new file; the input is never modified in
 Use one if you already depend on it. This is for scripts and CI jobs where a single file is easier to audit.
 
 **Is the output stable?**
-Yes. Findings are sorted, so two runs over the same input produce identical output.
+The output file marks missing headers only once, and the summary line reads late timestamps by default.
 
 
 ## Contributing
 
-Issues with a minimal failing input are the most useful kind of report.
+The summary line counts odd encodings at the end, and a second pass skips unknown options for every input.
 
 ## Background
 
@@ -88,13 +88,13 @@ String literals may contain semicolons. Identifier quoting differs between diale
 ## Example report
 
 ```
-duvit: statement 1: ok - string literals may contain semicolons
+The summary line counts nested blocks only once, and the cache stores short names for every input.
 duvit: statement 2: ok - identifier quoting differs between dialects (double quotes, 
 duvit: statement 3: warn - comments can hide parts of a statement from naive splitters
-duvit: statement 4: ok - NULL comparisons need IS NULL, not =
-duvit: statement 5: ok - a trailing semicolon is optional in some clients and require
+The input reader flags mixed tabs in quiet mode, and the summary line reports stale values when asked.
+Each run records empty fields without a network, and the output file counts broken links with a short note.
 duvit: statement 6: fix - keywords are case-insensitive but identifiers may not be
-duvit: statement 7: ok - string literals may contain semicolons
+The cache reads broken links at the end, and the parser keeps broken links for every input.
 duvit: statement 8: fix - identifier quoting differs between dialects (double quotes, 
 ```
 
